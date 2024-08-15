@@ -1,24 +1,24 @@
 # Introduction
 
-Sidekick integrates with Google OAuth for both authentication and as an integration for Gmail and Google docs data.
+Raggle integrates with Google OAuth for both authentication and as an integration for Gmail and Google docs data.
 
 ## Instructions
 
-Create a new Google OAuth application that can be used to authenticate your team and allow their Google data to be integrated into Sidekick. Creating an OAuth app is free and does not require that you host the application on GCP. 
+Create a new Google OAuth application that can be used to authenticate your team and allow their Google data to be integrated into Raggle. Creating an OAuth app is free and does not require that you host the application on GCP. 
 
 1. [Create a new project](https://console.cloud.google.com/projectcreate) in your Google Cloud account.
-1. Once initialized, configure the consent screen for users that sign up to your Sidekick instance.
+1. Once initialized, configure the consent screen for users that sign up to your Raggle instance.
 
    ![image](https://github.com/user-attachments/assets/f131660d-d664-40d6-af2a-eeb4581019e7)
 
 1. In the next screen, configure the OAuth application according to how you want it to be displayed to your users.
 
-1. Ensure that 'Authorized Domains' is setup to point at the URL where your Sidekick instance will be deployed. For example, if you want your application to be available at `https://search.acmeco.com`, add "acmeco.com" URL as an authorized domain.
-    > ℹ️ If you see the error "Must be a top level domain" when adding your authorized domain, you may need to authenticate your domain with Google. To do so, add your domain as a property with Google Search Console.
+1. Ensure that 'Authorized Domains' is setup to point at the URL where your Raggle instance will be deployed. For example, if you want your application to be available at `https://search.acmeco.com`, add "acmeco.com" URL as an authorized domain.
+    > NB: If you see the error "Must be a top level domain" when adding your authorized domain, you may need to authenticate your domain with Google. To do so, add your domain as a property with Google Search Console. This step can be skipped for a localhost deployment.
     > 
     > ![image](https://github.com/user-attachments/assets/b1303e62-0552-42c8-8c1d-5fedb4e6fa97)
 
-1. Enable all of the default scopes for your application. In addition, add scopes that will allow Sidekick to ingest Gmail and Google Drive data.
+1. Enable all of the default scopes for your application. In addition, add scopes that will allow Raggle to ingest Gmail and Google Drive data.
    - https://www.googleapis.com/auth/drive.readonly
    - https://www.googleapis.com/auth/gmail.readonly
       
@@ -42,6 +42,8 @@ Create a new Google OAuth application that can be used to authenticate your team
            - `/_/permissions/google_with_gmail/callback`
 
          For example, if your base URL is  `https://search.acmeco.com`, add `https://search.acmeco.com/auth/google_oauth2/callback`, `https://search.acmeco.com/_/permissions/google_with_google_drive/callback`, and `https://search.acmeco.com/_/permissions/google_with_gmail/callback` as an authorized redirect URI.
+
+        > NB: For a localhost deployment, add `http://localhost:3000` as the Authorized Javascript Origin and the base URL for the redirect URI suffixes.
 
    1. Create the credentials and copy the Client ID and Secret. Add these as environment variables to your deployment under `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
 
