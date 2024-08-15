@@ -14,7 +14,9 @@ Create a new Google OAuth application that can be used to authenticate your team
 1. In the next screen, configure the OAuth application according to how you want it to be displayed to your users.
 
 1. Ensure that 'Authorized Domains' is setup to point at the URL where your Raggle instance will be deployed. For example, if you want your application to be available at `https://search.acmeco.com`, add "acmeco.com" URL as an authorized domain.
-    > NB: If you see the error "Must be a top level domain" when adding your authorized domain, you may need to authenticate your domain with Google. To do so, add your domain as a property with Google Search Console. This step can be skipped for a localhost deployment.
+    > NB: This step can be skipped for a localhost deployment.
+    >
+    > If you see the error "Must be a top level domain" when adding your authorized domain, you may need to authenticate your domain with Google. To do so, add your domain as a property with Google Search Console.
     > 
     > ![image](https://github.com/user-attachments/assets/b1303e62-0552-42c8-8c1d-5fedb4e6fa97)
 
