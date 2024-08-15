@@ -7,6 +7,9 @@ Raggle integrates with Google OAuth for both authentication and as an integratio
 Create a new Google OAuth application that can be used to authenticate your team and allow their Google data to be integrated into Raggle. Creating an OAuth app is free and does not require that you host the application on GCP. 
 
 1. [Create a new project](https://console.cloud.google.com/projectcreate) in your Google Cloud account.
+
+1. Enable both the [Gmail API](https://console.cloud.google.com/apis/library/gmail.googleapis.com) and [Google Drive API](https://console.cloud.google.com/apis/library/drive.googleapis.com) in the Google Cloud Console.
+
 1. Once initialized, configure the consent screen for users that sign up to your Raggle instance.
 
    ![image](https://github.com/user-attachments/assets/f131660d-d664-40d6-af2a-eeb4581019e7)
@@ -50,3 +53,6 @@ Create a new Google OAuth application that can be used to authenticate your team
    1. Create the credentials and copy the Client ID and Secret. Add these as environment variables to your deployment under `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
 
       <img src="https://github.com/user-attachments/assets/14eaf5c9-f2cd-4a0a-8fb6-515868dc255a" width="600">
+
+
+Once you have the credentials you are ready to [deploy the Raggle instance](https://github.com/contextco/raggle?tab=readme-ov-file#deployment).
