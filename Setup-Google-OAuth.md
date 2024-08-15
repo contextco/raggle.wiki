@@ -35,12 +35,13 @@ Create a new Google OAuth application that can be used to authenticate your team
    1. Select 'Web Application' and fill in the "Authorized Javascript Origin" and "Authorized Redirect URIs" fields.
 
       1. In "Authorized Javascript Origin", add the URL where you will host this application. Eg: "https://search.acmeco.com"
-      2. In "Authorized Redirect URIs" add the following paths with your URL prefixed:
-           - `/auth/google_oauth2`
-           - `/_/permissions/google_with_google_drive`
-           - `/_/permissions/google_with_gmail`
-          
-          For example, for `/auth/google_oauth2`, add `https://search.acmeco.com/auth/google_oauth2`
+      2. In "Authorized Redirect URIs" add the following paths with your URL prefixed. 
+
+           - `/auth/google_oauth2/callback`
+           - `/_/permissions/google_with_google_drive/callback`
+           - `/_/permissions/google_with_gmail/callback`
+
+         For example, if your base URL is  `https://search.acmeco.com`, add `https://search.acmeco.com/auth/google_oauth2/callback`, `https://search.acmeco.com/_/permissions/google_with_google_drive/callback`, and `https://search.acmeco.com/_/permissions/google_with_gmail/callback` as an authorized redirect URI.
 
    1. Create the credentials and copy the Client ID and Secret. Add these as environment variables to your deployment under `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
 
